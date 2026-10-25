@@ -486,11 +486,11 @@
   }
 
   .quiz-timer {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .quiz-timer-widget.timer-critical .quiz-timer {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .question-card {

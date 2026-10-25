@@ -90,13 +90,13 @@
 .quiz-timer-ring-bg {
   fill: none;
   stroke: var(--border);
-  stroke-width: 3;
+  stroke-width: 3.5;
 }
 
 .quiz-timer-ring-fill {
   fill: none;
   stroke: var(--timer-color-current, var(--mint));
-  stroke-width: 3;
+  stroke-width: 3.5;
   stroke-linecap: round;
   transition: stroke var(--dur-slow) var(--ease-out),
               stroke-dashoffset 0.45s linear;
@@ -109,7 +109,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--timer-color-current, var(--mint));
   letter-spacing: -0.02em;
@@ -162,22 +162,28 @@
   transform: scale(1.06);
 }
 
-/* Inactive / paused: dim the widget so the timer clearly reads as stopped */
-.quiz-timer-widget[data-state="inactive"] .quiz-timer,
-.quiz-timer-widget[data-state="inactive"] .quiz-timer-ring-fill,
-.quiz-timer-widget[data-state="inactive"] .quiz-timer-dot {
+/* Stopped: time and ring stay where they were, muted. Each part only gets the
+   property it actually paints (the time text has no background).
+   !important: quizTimer.js sets the live color inline on the text and ring. */
+.quiz-timer-widget[data-state="inactive"] .quiz-timer {
+  color: var(--text-low) !important;
+}
+.quiz-timer-widget[data-state="inactive"] .quiz-timer-ring-fill {
+  stroke: var(--text-low) !important;
+  opacity: 0.7;
+}
+.quiz-timer-widget[data-state="inactive"] .quiz-timer-label {
   color: var(--text-low);
-  stroke: var(--text-low);
-  background: var(--text-low);
-  opacity: 0.6;
 }
 
-/* Timeout: clearly frozen at 00:00 */
-.quiz-timer-widget[data-state="timeout"] .quiz-timer,
-.quiz-timer-widget[data-state="timeout"] .quiz-timer-ring-fill,
+/* Timeout: frozen at 0:00 in red */
+.quiz-timer-widget[data-state="timeout"] .quiz-timer {
+  color: var(--timer-color-red, var(--danger)) !important;
+}
+.quiz-timer-widget[data-state="timeout"] .quiz-timer-ring-fill {
+  stroke: var(--timer-color-red, var(--danger)) !important;
+}
 .quiz-timer-widget[data-state="timeout"] .quiz-timer-dot {
-  color: var(--timer-color-red, var(--danger));
-  stroke: var(--timer-color-red, var(--danger));
   background: var(--timer-color-red, var(--danger));
 }
 

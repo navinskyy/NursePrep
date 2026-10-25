@@ -54,7 +54,7 @@ function getLabelForPhase(phase, timeLeft) {
     case "idle":
       return "Timer ready";
     case "inactive":
-      return "Timer paused";
+      return "Stopped";
     default:
       return "Time remaining";
   }
@@ -214,7 +214,7 @@ export class QuizTimer {
   _updateDisplay(isTick = false) {
     const mins = Math.floor(this.timeLeft / 60);
     const secs = this.timeLeft % 60;
-    const timeStr = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    const timeStr = `${mins}:${String(secs).padStart(2, "0")}`;
 
     if (this.timeEl) {
       this.timeEl.textContent = timeStr;
@@ -308,12 +308,13 @@ export class QuizTimer {
     this._setPhase("critical", "00:00");
     if (this.container) {
       this.container.setAttribute("data-state", "timeout");
+      this.container.setAttribute("aria-label", "Time's up");
     }
     if (this.labelEl) {
       this.labelEl.textContent = "Time's up";
       this.labelEl.setAttribute("data-state", "critical");
     }
-    if (this.timeEl) this.timeEl.textContent = "00:00";
+    if (this.timeEl) this.timeEl.textContent = "0:00";
     this._setRingProgress(0);
     this._setColor(this._resolvedColors.red);
 
@@ -336,6 +337,10 @@ export class QuizTimer {
   }
 
   stop() {
+    // Stopped mid-countdown (e.g. the question was answered): freeze the time
+    // and ring where they were so the user can see how much time was left.
+    const frozenAt = this.deadline && this.timeLeft > 0 ? this.timeLeft : null;
+
     if (this.interval) {
       clearInterval(this.interval);
       this.interval = null;
@@ -347,14 +352,24 @@ export class QuizTimer {
     this.running = false;
     this.deadline = null;
     this.timeLeft = 0;
-    this._setPhase("idle", "00:00");
-    this._setLabelState("inactive", "00:00");
+    this._setPhase("idle", "0:00");
+
+    if (frozenAt !== null) {
+      this._setLabelState("inactive", "");
+      if (this.container) {
+        this.container.setAttribute("data-state", "inactive");
+        this.container.setAttribute("aria-label", `Timer stopped with ${frozenAt} second${frozenAt === 1 ? "" : "s"} left`);
+      }
+      return;
+    }
+
+    this._setLabelState("idle", "0:00");
     this._setRingProgress(0);
     this._setColor(this._resolvedColors.green);
     if (this.timeEl) this.timeEl.textContent = "—:—";
     if (this.container) {
       this.container.setAttribute("data-state", "inactive");
-      this.container.setAttribute("aria-label", "Timer paused");
+      this.container.setAttribute("aria-label", "Timer ready");
     }
   }
 
