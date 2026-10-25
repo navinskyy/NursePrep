@@ -535,7 +535,7 @@
         {
           "quizId": "pharma-1",
           "title": "Pharmacology \u2014 Exam 1",
-          "itemCount": 40,
+          "itemCount": 6,
           "difficulty": "Medium",
           "description": "Drug classifications, antidotes, and nursing considerations.",
           "categoryId": "pharma",
@@ -553,6 +553,72 @@
           "subcategoryId": "musculoskeletal",
           "order": 2,
           "subjectKey": "pharma-musculoskeletal"
+        },
+        {
+          "quizId": "pharma-part-1",
+          "title": "Pharmacology \u2014 Part 1: Cardiovascular, Anticoagulants, Endocrine & Dosage Calculation",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "Cardiac and antihypertensive drugs, anticoagulants, insulin and thyroid drugs, electrolytes, and drug and drip-rate calculations.",
+          "categoryId": "pharma",
+          "subcategoryId": "part-1",
+          "order": 3,
+          "subjectKey": "pharma-part-1"
+        },
+        {
+          "quizId": "pharma-part-2",
+          "title": "Pharmacology \u2014 Part 2: Psychiatric & Neuro Drugs, Anti-infectives, Respiratory, GI, Oncology & Maternal-Child",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "Psychotropics and antiseizure drugs, TB and anti-infectives, asthma and GI drugs, chemotherapy, obstetric drugs and medication safety.",
+          "categoryId": "pharma",
+          "subcategoryId": "part-2",
+          "order": 4,
+          "subjectKey": "pharma-part-2"
+        },
+        {
+          "quizId": "pharma-part-3",
+          "title": "Pharmacology \u2014 Part 3: Pharmacokinetics, Drug Administration & Advanced Dosage Calculation",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "Half-life, protein binding, enzyme induction, pediatric dosing rules, injection and instillation techniques, and IV, insulin and titration calculations.",
+          "categoryId": "pharma",
+          "subcategoryId": "part-3",
+          "order": 5,
+          "subjectKey": "pharma-part-3"
+        },
+        {
+          "quizId": "pharma-part-4",
+          "title": "Pharmacology \u2014 Part 4: Emergency & Critical Care Drugs, IV Fluids, Blood and Endocrine Emergencies",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "Resuscitation and vasoactive drugs, hyperkalemia, hypertensive emergency, IV fluids, transfusion, TPN, DKA, hypoglycemia and adrenal and thyroid crises.",
+          "categoryId": "pharma",
+          "subcategoryId": "part-4",
+          "order": 6,
+          "subjectKey": "pharma-part-4"
+        },
+        {
+          "quizId": "pharma-part-5",
+          "title": "Pharmacology \u2014 Part 5: Pain, Opioids, Neuro & Psychiatric Drugs and Substance Use",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "Opioid safety, PCA, NSAIDs, withdrawal and addiction drugs, antidepressants, antipsychotics, antiseizure drugs, myasthenia, migraine and anesthesia.",
+          "categoryId": "pharma",
+          "subcategoryId": "part-5",
+          "order": 7,
+          "subjectKey": "pharma-part-5"
+        },
+        {
+          "quizId": "pharma-part-6",
+          "title": "Pharmacology \u2014 Part 6: Antivirals, Antimalarials, Immunization, DOH Herbal Medicines & GI Drugs",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "HIV and antifungal drugs, malaria and leprosy treatment, the EPI schedule and cold chain, the ten DOH herbal medicines, ORS and zinc, and supplementation programs.",
+          "categoryId": "pharma",
+          "subcategoryId": "part-6",
+          "order": 8,
+          "subjectKey": "pharma-part-6"
         }
       ]
     },
@@ -566,13 +632,79 @@
         {
           "quizId": "leadership-1",
           "title": "Leadership & Management \u2014 Exam 1",
-          "itemCount": 40,
+          "itemCount": 6,
           "difficulty": "Medium",
           "description": "Leadership styles, delegation, and management theories.",
           "categoryId": "leadership",
           "subcategoryId": "exam1",
           "subjectKey": "leadership-1",
           "order": 1
+        },
+        {
+          "quizId": "leadership-part-1",
+          "title": "Leadership & Management \u2014 Part 1: Theories, Styles, Planning, Organizing & Delegation",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "Management theories, leadership styles, planning tools, organizational structure, care delivery models, staffing, delegation and triage.",
+          "categoryId": "leadership",
+          "subcategoryId": "part-1",
+          "order": 2,
+          "subjectKey": "leadership-part-1"
+        },
+        {
+          "quizId": "leadership-part-2",
+          "title": "Leadership & Management \u2014 Part 2: Motivation, Conflict, Change, Quality & Nursing Law",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "Motivation theories, communication, conflict and change management, power, quality assurance, RA 9173, legal doctrines and ethics.",
+          "categoryId": "leadership",
+          "subcategoryId": "part-2",
+          "order": 3,
+          "subjectKey": "leadership-part-2"
+        },
+        {
+          "quizId": "leadership-part-3",
+          "title": "Leadership & Management \u2014 Part 3: Human Resource Management",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "Job analysis, recruitment and selection, orientation, staff development, appraisal errors, retention, due process, grievances and labor laws.",
+          "categoryId": "leadership",
+          "subcategoryId": "part-3",
+          "order": 4,
+          "subjectKey": "leadership-part-3"
+        },
+        {
+          "quizId": "leadership-part-4",
+          "title": "Leadership & Management \u2014 Part 4: Decision-Making, Teams, Meetings & Time Management",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "Problem-solving and decision tools, groupthink, Tuckman's stages, committees, negotiation, assertiveness, stress and time management.",
+          "categoryId": "leadership",
+          "subcategoryId": "part-4",
+          "order": 5,
+          "subjectKey": "leadership-part-4"
+        },
+        {
+          "quizId": "leadership-part-5",
+          "title": "Leadership & Management \u2014 Part 5: Patient Safety, Quality, Evidence-Based Practice & Informatics",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "International Patient Safety Goals, hand hygiene, risk tools, nursing audit, research and EBP basics, documentation and health informatics.",
+          "categoryId": "leadership",
+          "subcategoryId": "part-5",
+          "order": 6,
+          "subjectKey": "leadership-part-5"
+        },
+        {
+          "quizId": "leadership-part-6",
+          "title": "Leadership & Management \u2014 Part 6: Nursing Ethics & Philippine Health Laws",
+          "itemCount": 50,
+          "difficulty": "Hard",
+          "description": "Code of Ethics, ethical principles and theories, end-of-life issues, consent, torts and laws such as RA 10173, 10912, 11223, 7170, 7610 and 9262.",
+          "categoryId": "leadership",
+          "subcategoryId": "part-6",
+          "order": 7,
+          "subjectKey": "leadership-part-6"
         }
       ]
     }
