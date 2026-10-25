@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Take a Break | NursePrep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/break.css">
+</head>
+<body class="dash-body">
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Sidebar injected by js/sidebar.js -->
+
+<main id="main-content" class="dash-main break-main">
+
+  <header class="break-header">
+    <div>
+      <h1 id="breakHeading" tabindex="-1">Take a break</h1>
+      <p class="break-sub">Five minutes to rest your eyes and reset. Your progress stays right where you left it.</p>
+    </div>
+    <div class="break-timer" role="timer" aria-live="off">
+      <svg class="break-timer-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="track" cx="22" cy="22" r="19"/>
+        <circle class="fill" id="breakRing" cx="22" cy="22" r="19"/>
+      </svg>
+      <div>
+        <p class="break-timer-time" id="breakTime">5:00</p>
+        <p class="break-timer-label">break left</p>
+      </div>
+      <a class="btn btn-secondary" id="endBreakLink" href="dashboard.html">Back to studying</a>
+    </div>
+  </header>
+
+  <section id="pickerView" aria-labelledby="pickerHeading">
+    <h2 class="sr-only" id="pickerHeading">Choose a game</h2>
+    <ul class="game-grid" id="gameGrid" role="list"></ul>
+  </section>
+
+  <section class="game-view" id="gameView" aria-labelledby="gameTitle" hidden>
+    <div class="game-view-head">
+      <button type="button" class="back-link" id="backToGames">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        All games
+      </button>
+      <h2 id="gameTitle" tabindex="-1"></h2>
+      <p class="game-desc" id="gameDesc"></p>
+    </div>
+    <div class="game-root" id="gameRoot"></div>
+  </section>
+
+</main>
+
+<dialog class="break-dialog" id="breakOverDialog" aria-labelledby="breakOverTitle">
+  <h2 id="breakOverTitle">Break's over</h2>
+  <p>Nice reset. Ready to get back to it?</p>
+  <div class="break-dialog-actions">
+    <a class="btn btn-primary" id="resumeStudyLink" href="dashboard.html">Back to studying</a>
+    <button type="button" class="btn btn-secondary" id="extendBreakBtn">5 more minutes</button>
+  </div>
+</dialog>
+
+<script type="module" src="./js/sidebar.js"></script>
+<script type="module" src="./js/break.js"></script>
+</body>
+</html>

@@ -33,6 +33,7 @@ const NAV_GROUPS = [
       { href: "subjects.html",   label: "Subjects",   icon: `<path d="M4 5C4 5 8 3 12 5C16 3 20 5 20 5V18C20 18 16 16 12 18C8 16 4 18 4 18V5Z"/>` },
       { href: "flashcards.html", label: "Flashcards", icon: `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/>` },
       { href: "my-decks.html",   label: "My Decks",   icon: `<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>` },
+      { href: "break.html",      label: "Take a Break", icon: `<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/>` },
     ],
   },
   {
