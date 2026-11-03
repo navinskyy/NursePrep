@@ -15,6 +15,7 @@ import {
 } from "firebase/firestore";
 
 import { getAchievementStatus } from "./userProfile.js";
+import { icon } from "./icons.js";
 
 const SUBJECT_KEYS = [
     "pnleSets",
@@ -729,20 +730,18 @@ function renderQuizHistory(activities) {
 // ACHIEVEMENTS
 // ===========================
 
+// Built from the shared ACHIEVEMENTS list so new badges appear here automatically.
 function renderAchievements(data) {
+    const container = document.getElementById("achievements");
+    if (!container) return;
     const achievements = getAchievementStatus(data);
-    const badges = document.querySelectorAll(".achievement-badge");
 
-    const unlockedSet = new Set(achievements.filter(a => a.unlocked).map(a => a.id));
-
-    badges.forEach((badge) => {
-        const key = badge.dataset.badge;
-        if (unlockedSet.has(key)) {
-            badge.classList.remove("locked");
-        } else {
-            badge.classList.add("locked");
-        }
-    });
+    container.innerHTML = achievements.map((ach) => `
+        <div class="achievement-badge${ach.unlocked ? "" : " locked"}" data-badge="${ach.id}">
+            <div class="achievement-icon">${icon(ach.icon, 22)}</div>
+            <span class="achievement-name">${ach.name}</span>
+            <span class="achievement-desc">${ach.description}</span>
+        </div>`).join("");
 }
 
 // ===========================

@@ -39,7 +39,13 @@ const BADGE_RULES = [
     { id: "streak30", label: "30-Day Streak", icon: "crown", description: "30 consecutive days", condition: (e) => e.streak >= 30 },
     { id: "highestAccuracy", label: "Sniper", icon: "target", description: "90%+ average accuracy", condition: (e) => e.averageScore >= 90 },
     { id: "level10", label: "Veteran", icon: "star", description: "Reached Level 10", condition: (e) => e.level >= 10 },
-    { id: "marathon", label: "Marathon", icon: "zap", description: "1000+ XP", condition: (e) => e.xp >= 1000 }
+    { id: "marathon", label: "Marathon", icon: "zap", description: "1000+ XP", condition: (e) => e.xp >= 1000 },
+    { id: "quizLegend", label: "Quiz Legend", icon: "clipboard", description: "100+ quizzes completed", condition: (e) => (e.quizzesTaken || 0) >= 100 },
+    { id: "qbank", label: "Q-Bank Grinder", icon: "book", description: "1,000+ questions answered", condition: (e) => (e.questionsAnswered || 0) >= 1000 },
+    { id: "cardShark", label: "Card Shark", icon: "layers", description: "250+ flashcards mastered", condition: (e) => (e.masteredCards || 0) >= 250 },
+    { id: "perfectionist", label: "Perfectionist", icon: "gem", description: "10+ perfect quizzes", condition: (e) => (e.perfectScores || 0) >= 10 },
+    { id: "ironWill", label: "Iron Will", icon: "trophy", description: "Longest streak of 100+ days", condition: (e) => (e.longestStreak || 0) >= 100 },
+    { id: "collector", label: "Collector", icon: "sparkle", description: "20+ achievements unlocked", condition: (e) => (e.achievements || []).length >= 20 }
 ];
 
 function renderLeaderboardCard(entry, rank) {

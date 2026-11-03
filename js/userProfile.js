@@ -120,6 +120,156 @@ const ACHIEVEMENTS = [
     icon: "gem",
     check: (data) => (data.perfectScores || 0) >= 10,
     progress: (data) => (data.perfectScores || 0) / 10
+  },
+  // ---- Quizzes and questions ----
+  {
+    id: "quizzes_10",
+    name: "Getting Started",
+    description: "Complete 10 quizzes",
+    icon: "clipboard",
+    check: (data) => (data.quizzesTaken || 0) >= 10,
+    progress: (data) => (data.quizzesTaken || 0) / 10
+  },
+  {
+    id: "quizzes_100",
+    name: "Quiz Legend",
+    description: "Complete 100 quizzes",
+    icon: "medal",
+    check: (data) => (data.quizzesTaken || 0) >= 100,
+    progress: (data) => (data.quizzesTaken || 0) / 100
+  },
+  {
+    id: "questions_1000",
+    name: "1,000 Questions",
+    description: "Answer 1,000 questions total",
+    icon: "book",
+    check: (data) => (data.questionsAnswered || 0) >= 1000,
+    progress: (data) => (data.questionsAnswered || 0) / 1000
+  },
+  {
+    id: "questions_2500",
+    name: "Question Bank Explorer",
+    description: "Answer 2,500 questions total",
+    icon: "books",
+    check: (data) => (data.questionsAnswered || 0) >= 2500,
+    progress: (data) => (data.questionsAnswered || 0) / 2500
+  },
+  // ---- Accuracy (needs enough questions so one lucky answer doesn't count) ----
+  {
+    id: "accuracy_75",
+    name: "Sharp Mind",
+    description: "Reach 75% accuracy over at least 50 questions",
+    icon: "target",
+    check: (data) => (data.accuracy || 0) >= 75 && (data.questionsAnswered || 0) >= 50,
+    progress: (data) => Math.min((data.accuracy || 0) / 75, (data.questionsAnswered || 0) / 50)
+  },
+  {
+    id: "accuracy_95",
+    name: "Board Ready",
+    description: "Reach 95% accuracy over at least 300 questions",
+    icon: "sparkle",
+    check: (data) => (data.accuracy || 0) >= 95 && (data.questionsAnswered || 0) >= 300,
+    progress: (data) => Math.min((data.accuracy || 0) / 95, (data.questionsAnswered || 0) / 300)
+  },
+  {
+    id: "perfect_25",
+    name: "Perfectionist",
+    description: "Get 100% on 25 quizzes",
+    icon: "crown",
+    check: (data) => (data.perfectScores || 0) >= 25,
+    progress: (data) => (data.perfectScores || 0) / 25
+  },
+  // ---- Streaks (the longest streak counts, so a missed day doesn't undo progress) ----
+  {
+    id: "streak_3",
+    name: "Warming Up",
+    description: "Study 3 days in a row",
+    icon: "flame",
+    check: (data) => Math.max(data.streak || 0, data.longestStreak || 0) >= 3,
+    progress: (data) => Math.max(data.streak || 0, data.longestStreak || 0) / 3
+  },
+  {
+    id: "streak_14",
+    name: "Two-Week Habit",
+    description: "Study 14 days in a row",
+    icon: "flame",
+    check: (data) => Math.max(data.streak || 0, data.longestStreak || 0) >= 14,
+    progress: (data) => Math.max(data.streak || 0, data.longestStreak || 0) / 14
+  },
+  {
+    id: "streak_100",
+    name: "Unstoppable",
+    description: "Study 100 days in a row",
+    icon: "zap",
+    check: (data) => Math.max(data.streak || 0, data.longestStreak || 0) >= 100,
+    progress: (data) => Math.max(data.streak || 0, data.longestStreak || 0) / 100
+  },
+  {
+    id: "daily_goal",
+    name: "Goal Getter",
+    description: "Meet your daily question goal",
+    icon: "check",
+    check: (data) => (data.questionsToday || 0) >= (data.dailyGoal || 20),
+    progress: (data) => (data.questionsToday || 0) / (data.dailyGoal || 20)
+  },
+  // ---- Flashcards ----
+  {
+    id: "flashcards_10",
+    name: "Card Starter",
+    description: "Master 10 flashcards",
+    icon: "layers",
+    check: (data) => (data.masteredCards || 0) >= 10,
+    progress: (data) => (data.masteredCards || 0) / 10
+  },
+  {
+    id: "flashcards_250",
+    name: "Flashcard Pro",
+    description: "Master 250 flashcards",
+    icon: "brain",
+    check: (data) => (data.masteredCards || 0) >= 250,
+    progress: (data) => (data.masteredCards || 0) / 250
+  },
+  // ---- Breadth and study time ----
+  {
+    id: "subjects_4",
+    name: "Well-Rounded",
+    description: "Complete quizzes in 4 different subjects",
+    icon: "globe",
+    check: (data) => Object.keys(data.subjectProgress || {}).length >= 4,
+    progress: (data) => Object.keys(data.subjectProgress || {}).length / 4
+  },
+  {
+    id: "study_1h",
+    name: "First Hour",
+    description: "Study for 1 hour total",
+    icon: "timer",
+    check: (data) => (data.studyTime || 0) >= 3600,
+    progress: (data) => (data.studyTime || 0) / 3600
+  },
+  {
+    id: "study_100h",
+    name: "Centurion",
+    description: "Study for 100 hours total",
+    icon: "cap",
+    check: (data) => (data.studyTime || 0) >= 360000,
+    progress: (data) => (data.studyTime || 0) / 360000
+  },
+  // ---- Levels ----
+  {
+    id: "level_5",
+    name: "Rising Nurse",
+    description: "Reach Level 5",
+    icon: "star",
+    check: (data) => (data.level || 1) >= 5,
+    progress: (data) => (data.level || 1) / 5
+  },
+  {
+    id: "level_15",
+    name: "Senior Nurse",
+    description: "Reach Level 15",
+    icon: "stethoscope",
+    check: (data) => (data.level || 1) >= 15,
+    progress: (data) => (data.level || 1) / 15
   }
 ];
 
