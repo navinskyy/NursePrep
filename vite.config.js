@@ -1,7 +1,33 @@
 import { defineConfig } from "vite";
 import { resolve } from "path";
+import { readFileSync } from "fs";
+import { buildLandingData } from "./js/landingData.js";
+
+// Builds /data/landing.json (bank totals, NP counts, try-it-free questions)
+// from the question bank, so the counts always match the data.
+function landingData() {
+  const readJSON = (file) => JSON.parse(readFileSync(resolve(__dirname, "public/data", file), "utf8"));
+  const build = () => JSON.stringify(buildLandingData(
+    readJSON("quiz.json"),
+    readJSON("quiz-catalog.json"),
+    readJSON("flashcards.json"),
+  ));
+  return {
+    name: "nurseprep-landing-data",
+    configureServer(server) {
+      server.middlewares.use("/data/landing.json", (req, res) => {
+        res.setHeader("Content-Type", "application/json");
+        res.end(build());
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "data/landing.json", source: build() });
+    },
+  };
+}
 
 export default defineConfig({
+  plugins: [landingData()],
   build: {
     rollupOptions: {
       input: {
@@ -19,7 +45,10 @@ export default defineConfig({
         review: resolve(__dirname, "review.html"),
         profile: resolve(__dirname, "profile.html"),
         leaderboard: resolve(__dirname, "leaderboard.html"),
-        settings: resolve(__dirname, "settings.html")
+        settings: resolve(__dirname, "settings.html"),
+        privacy: resolve(__dirname, "privacy.html"),
+        terms: resolve(__dirname, "terms.html"),
+        adminReview: resolve(__dirname, "admin-review.html")
       }
     }
   }
