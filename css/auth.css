@@ -368,6 +368,17 @@
 .small-text a:hover,
 .bottom-text a:hover { text-decoration: underline; }
 
+.legal-note {
+  margin: var(--space-4) 0 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-low);
+}
+
+.legal-note a { color: var(--text-mid); text-decoration: underline; }
+.legal-note a:hover { color: var(--pink-300); }
+
 /* ============================================
    Password strength (register)
    ============================================ */
