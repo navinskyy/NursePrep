@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Question Review | NursePrep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/admin-review.css">
+</head>
+<body class="dash-body">
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Sidebar injected by js/sidebar.js -->
+
+<main id="main-content" class="dash-main review-admin">
+  <header class="ra-header">
+    <div>
+      <h1>Question review</h1>
+      <p class="ra-sub">Check AI-written and AI-edited questions, then mark them as reviewed. Reviews are saved to Firebase; export them to update quiz.json.</p>
+    </div>
+    <button type="button" class="btn btn-secondary" id="exportBtn" disabled>Export reviews</button>
+  </header>
+
+  <div class="ra-state" id="raState" role="status">Checking access…</div>
+
+  <section id="raApp" hidden aria-label="Review list">
+    <form class="ra-filters" id="raFilters">
+      <label>Status
+        <select id="fStatus">
+          <option value="needs">Needs review (AI-written or AI-edited)</option>
+          <option value="ai_generated">AI-generated</option>
+          <option value="ai_edited">AI-edited</option>
+          <option value="original">Original</option>
+          <option value="reviewed">Reviewed</option>
+          <option value="all">All</option>
+        </select>
+      </label>
+      <label>NP
+        <select id="fNp">
+          <option value="">All NPs</option>
+          <option value="NP1">NP1</option><option value="NP2">NP2</option><option value="NP3">NP3</option>
+          <option value="NP4">NP4</option><option value="NP5">NP5</option><option value="none">Not tagged yet</option>
+        </select>
+      </label>
+      <label>Quiz set
+        <select id="fSet"><option value="">All sets</option></select>
+      </label>
+      <label class="ra-search">Search
+        <input type="search" id="fSearch" placeholder="Question text, topic or id">
+      </label>
+    </form>
+
+    <p class="ra-count" id="raCount" aria-live="polite"></p>
+    <ol class="ra-list" id="raList"></ol>
+    <nav class="ra-pager" aria-label="Pages">
+      <button type="button" class="btn btn-secondary" id="prevPage">Previous</button>
+      <span id="pageInfo"></span>
+      <button type="button" class="btn btn-secondary" id="nextPage">Next</button>
+    </nav>
+  </section>
+</main>
+
+<script type="module" src="./js/sidebar.js"></script>
+<script type="module" src="./js/admin-review.js"></script>
+</body>
+</html>

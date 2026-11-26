@@ -78,5 +78,33 @@ service cloud.firestore {
     match /userProgress/{userId}/{document=**} {
       allow read, write: if isOwner(userId);
     }
+
+    // --- Question review (admin-review.html) ---------------------------------
+    // admins/{uid}: add a document with the reviewer's uid in the Firebase Console
+    // to give them access. The app can never create or change these.
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    // questionReviews/{questionId}: "Mark as reviewed" for AI-written or AI-edited
+    // questions. Exported and merged into quiz.json with
+    // scripts/question-upgrade/apply-reviews.mjs.
+    match /questionReviews/{questionId} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['status', 'reviewedBy', 'reviewerName', 'reviewedAt', 'note'])
+        && request.resource.data.status == 'reviewed'
+        && request.resource.data.reviewedBy == request.auth.uid
+        && request.resource.data.reviewerName is string && request.resource.data.reviewerName.size() <= 120
+        && request.resource.data.reviewedAt is timestamp
+        && (!('note' in request.resource.data)
+            || (request.resource.data.note is string && request.resource.data.note.size() <= 1000));
+    }
   }
 }
