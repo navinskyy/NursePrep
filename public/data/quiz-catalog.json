@@ -3,7 +3,7 @@
     {
       "id": "pnleSets",
       "name": "Comprehensive PNLE SETS",
-      "icon": "\ud83d\udcda",
+      "icon": "📚",
       "description": "Full-length PNLE practice examinations",
       "order": 1,
       "quizzes": [
@@ -89,14 +89,14 @@
     {
       "id": "foundation",
       "name": "Foundation of Nursing",
-      "icon": "\ud83c\udfe5",
+      "icon": "🏥",
       "description": "Core nursing fundamentals and processes",
       "order": 2,
       "quizzes": [
         {
           "quizId": "foundation-history-concepts-theories",
           "title": "PNLE: FON Practice Exam for History, Concepts and Theories",
-          "itemCount": 100,
+          "itemCount": 99,
           "difficulty": "Medium",
           "description": "History, Concepts and Theories",
           "categoryId": "foundation",
@@ -107,7 +107,7 @@
         {
           "quizId": "foundation-infection-asepsis-stress-illness",
           "title": "PNLE: FON Practice Exam for Infection, Asepsis, Basic concept of stress and Illness",
-          "itemCount": 100,
+          "itemCount": 101,
           "difficulty": "Medium",
           "description": "Infection, Asepsis, Basic concept of stress and Illness",
           "categoryId": "foundation",
@@ -118,7 +118,7 @@
         {
           "quizId": "foundation-stress-crisis-communication",
           "title": "PNLE: FON Practice Exam for Stress, Crisis, Crisis Intervention, Communication, Recording, Learning and Documentation",
-          "itemCount": 100,
+          "itemCount": 201,
           "difficulty": "Medium",
           "description": "Stress, Crisis, Crisis Intervention, Communication, Recording, Learning and Documentation",
           "categoryId": "foundation",
@@ -129,7 +129,7 @@
         {
           "quizId": "foundation-nursing-process-assessment",
           "title": "PNLE FON Practice Exam for Nursing Process, Physical and Health Assessment and Routine Procedures",
-          "itemCount": 100,
+          "itemCount": 1,
           "difficulty": "Medium",
           "description": "Nursing Process, Physical and Health Assessment and Routine Procedures",
           "categoryId": "foundation",
@@ -162,7 +162,7 @@
         {
           "quizId": "foundation-exam-2",
           "title": "PNLE: Fundamentals in Nursing Exam 2",
-          "itemCount": 25,
+          "itemCount": 24,
           "difficulty": "Medium",
           "description": "Fundamentals in Nursing Exam 2",
           "categoryId": "foundation",
@@ -186,7 +186,7 @@
     {
       "id": "maternalChild",
       "name": "Maternal & Child Nursing",
-      "icon": "\ud83d\udc76",
+      "icon": "👶",
       "description": "Maternal, newborn, and pediatric nursing care",
       "order": 3,
       "quizzes": [
@@ -217,13 +217,13 @@
     {
       "id": "community",
       "name": "Community Health Nursing",
-      "icon": "\ud83c\udf0d",
+      "icon": "🌍",
       "description": "Population-focused nursing and public health",
       "order": 4,
       "quizzes": [
         {
           "quizId": "community-1",
-          "title": "Community Health \u2014 Module 1",
+          "title": "Community Health — Module 1",
           "itemCount": 40,
           "difficulty": "Medium",
           "description": "Health promotion, disease prevention, and community assessment.",
@@ -234,7 +234,7 @@
         },
         {
           "quizId": "community-2",
-          "title": "Community Health \u2014 Module 2",
+          "title": "Community Health — Module 2",
           "itemCount": 40,
           "difficulty": "Medium",
           "description": "Environmental health, disaster preparedness, and epidemiology.",
@@ -245,7 +245,7 @@
         },
         {
           "quizId": "community-3",
-          "title": "Community Health \u2014 Module 3",
+          "title": "Community Health — Module 3",
           "itemCount": 40,
           "difficulty": "Medium",
           "description": "Family health, maternal-child care in the community.",
@@ -256,7 +256,7 @@
         },
         {
           "quizId": "community-4",
-          "title": "Community Health \u2014 Module 4",
+          "title": "Community Health — Module 4",
           "itemCount": 40,
           "difficulty": "Medium",
           "description": "Community mental health and substance abuse prevention.",
@@ -267,7 +267,7 @@
         },
         {
           "quizId": "community-5",
-          "title": "Community Health \u2014 Module 5",
+          "title": "Community Health — Module 5",
           "itemCount": 40,
           "difficulty": "Medium",
           "description": "Health care delivery systems and community resources.",
@@ -281,16 +281,16 @@
     {
       "id": "medSurg",
       "name": "Medical-Surgical Nursing",
-      "icon": "\ud83e\ude7a",
+      "icon": "🩺",
       "description": "Adult health, disease processes, and surgical care",
       "order": 5,
       "quizzes": [
         {
           "quizId": "medSurg-exam-1",
-          "title": "Med-Surg \u2014 Practice Test 1",
+          "title": "Med-Surg — Practice Test 1",
           "itemCount": 100,
           "difficulty": "Hard",
-          "description": "Situational exam: fractures, TB, ostomy and tracheostomy care, eye and ear disorders, Parkinson\u2019s, stroke, and appendicitis.",
+          "description": "Situational exam: fractures, TB, ostomy and tracheostomy care, eye and ear disorders, Parkinson’s, stroke, and appendicitis.",
           "categoryId": "medSurg",
           "subcategoryId": "exam-1",
           "order": 5,
@@ -298,7 +298,7 @@
         },
         {
           "quizId": "medSurg-exam-2",
-          "title": "Med-Surg \u2014 Practice Test 2",
+          "title": "Med-Surg — Practice Test 2",
           "itemCount": 100,
           "difficulty": "Hard",
           "description": "Mixed systems: GI and renal care, skin and burn injuries, and neurologic disorders.",
@@ -309,7 +309,7 @@
         },
         {
           "quizId": "medSurg-case-review",
-          "title": "Med-Surg \u2014 Case-Based Review",
+          "title": "Med-Surg — Case-Based Review",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Client scenarios across neuro, cardiac, renal, GI, and hematologic care.",
@@ -320,7 +320,7 @@
         },
         {
           "quizId": "medSurg-cardio-1",
-          "title": "Med-Surg \u2014 Cardiovascular Disorders 1",
+          "title": "Med-Surg — Cardiovascular Disorders 1",
           "itemCount": 60,
           "difficulty": "Hard",
           "description": "Coronary artery disease, heart failure, aortic aneurysm, and cardiomyopathy.",
@@ -331,7 +331,7 @@
         },
         {
           "quizId": "medSurg-cardio-2",
-          "title": "Med-Surg \u2014 Cardiovascular Disorders 2",
+          "title": "Med-Surg — Cardiovascular Disorders 2",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Case-based: heart sounds, angina, myocardial infarction, and cardiac medications.",
@@ -342,7 +342,7 @@
         },
         {
           "quizId": "medSurg-hema-onco",
-          "title": "Med-Surg \u2014 Hematologic & Oncologic Disorders",
+          "title": "Med-Surg — Hematologic & Oncologic Disorders",
           "itemCount": 55,
           "difficulty": "Hard",
           "description": "Lymphoma, leukemia, lung and skin cancer, and chemotherapy care.",
@@ -353,7 +353,7 @@
         },
         {
           "quizId": "medSurg-oncology",
-          "title": "Med-Surg \u2014 Oncology Nursing",
+          "title": "Med-Surg — Oncology Nursing",
           "itemCount": 55,
           "difficulty": "Hard",
           "description": "Breast cancer, cancer detection and staging, chemotherapy, and radiation safety.",
@@ -364,10 +364,10 @@
         },
         {
           "quizId": "medSurg-gi-1",
-          "title": "Med-Surg \u2014 Gastrointestinal Disorders 1",
+          "title": "Med-Surg — Gastrointestinal Disorders 1",
           "itemCount": 101,
           "difficulty": "Hard",
-          "description": "Appendicitis, gastritis, Crohn\u2019s disease, gastric cancer, peritonitis, ostomies, and GI drugs.",
+          "description": "Appendicitis, gastritis, Crohn’s disease, gastric cancer, peritonitis, ostomies, and GI drugs.",
           "categoryId": "medSurg",
           "subcategoryId": "gi-1",
           "order": 12,
@@ -375,7 +375,7 @@
         },
         {
           "quizId": "medSurg-gi-2",
-          "title": "Med-Surg \u2014 Gastrointestinal Disorders 2",
+          "title": "Med-Surg — Gastrointestinal Disorders 2",
           "itemCount": 40,
           "difficulty": "Hard",
           "description": "Pancreatitis, hepatitis, gallbladder disease, bowel obstruction, tube feeding, and colorectal cancer.",
@@ -386,10 +386,10 @@
         },
         {
           "quizId": "medSurg-neuro-sensory",
-          "title": "Med-Surg \u2014 Neurologic & Sensory Disorders",
+          "title": "Med-Surg — Neurologic & Sensory Disorders",
           "itemCount": 29,
           "difficulty": "Hard",
-          "description": "Myasthenia gravis, seizures, Parkinson\u2019s, stroke, head and spinal injury, glaucoma, and ear surgery.",
+          "description": "Myasthenia gravis, seizures, Parkinson’s, stroke, head and spinal injury, glaucoma, and ear surgery.",
           "categoryId": "medSurg",
           "subcategoryId": "neuro-sensory",
           "order": 14,
@@ -400,14 +400,14 @@
     {
       "id": "psychiatric",
       "name": "Psychiatric Nursing",
-      "icon": "\ud83e\udde0",
+      "icon": "🧠",
       "description": "Mental health assessment, disorders, and therapeutic communication",
       "order": 6,
       "quizzes": [
         {
           "quizId": "psychiatric-1",
-          "title": "Psychiatric Nursing \u2014 Exam 1",
-          "itemCount": 50,
+          "title": "Psychiatric Nursing — Exam 1",
+          "itemCount": 6,
           "difficulty": "Medium",
           "description": "Therapeutic communication, mental health assessment, and common psychiatric disorders.",
           "categoryId": "psychiatric",
@@ -417,7 +417,7 @@
         },
         {
           "quizId": "psychiatric-2",
-          "title": "Psychiatric Nursing \u2014 Exam 2",
+          "title": "Psychiatric Nursing — Exam 2",
           "itemCount": 39,
           "difficulty": "Medium",
           "description": "Therapeutic communication, anxiety and mood disorders, schizophrenia, substance use, and psychotropic drugs.",
@@ -428,7 +428,7 @@
         },
         {
           "quizId": "psychiatric-3",
-          "title": "Psychiatric Nursing \u2014 Exam 3",
+          "title": "Psychiatric Nursing — Exam 3",
           "itemCount": 24,
           "difficulty": "Medium",
           "description": "Child and adolescent mental health, somatoform disorders, abuse, and core psychiatric concepts.",
@@ -439,7 +439,7 @@
         },
         {
           "quizId": "psych-part-1",
-          "title": "Psychiatric Nursing \u2014 Part 1: Therapeutic Communication & Anxiety Disorders",
+          "title": "Psychiatric Nursing — Part 1: Therapeutic Communication & Anxiety Disorders",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Nurse-client relationship, communication techniques, defense mechanisms, panic, PTSD, OCD, crisis, somatic and dissociative disorders.",
@@ -450,7 +450,7 @@
         },
         {
           "quizId": "psych-part-2",
-          "title": "Psychiatric Nursing \u2014 Part 2: Mood Disorders & Suicide",
+          "title": "Psychiatric Nursing — Part 2: Mood Disorders & Suicide",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Depression, bipolar disorder, suicide risk and precautions, ECT, antidepressants, lithium and grief.",
@@ -461,7 +461,7 @@
         },
         {
           "quizId": "psych-part-3",
-          "title": "Psychiatric Nursing \u2014 Part 3: Schizophrenia & Antipsychotics",
+          "title": "Psychiatric Nursing — Part 3: Schizophrenia & Antipsychotics",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Psychotic symptoms, therapeutic responses, EPS, tardive dyskinesia, NMS, clozapine and relapse prevention.",
@@ -472,7 +472,7 @@
         },
         {
           "quizId": "psych-part-4",
-          "title": "Psychiatric Nursing \u2014 Part 4: Personality & Eating Disorders",
+          "title": "Psychiatric Nursing — Part 4: Personality & Eating Disorders",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Cluster A, B and C personality disorders, splitting and limit setting, anorexia, bulimia and refeeding.",
@@ -483,7 +483,7 @@
         },
         {
           "quizId": "psych-part-5",
-          "title": "Psychiatric Nursing \u2014 Part 5: Substance Use, Abuse, Child Psychiatry & Dementia",
+          "title": "Psychiatric Nursing — Part 5: Substance Use, Abuse, Child Psychiatry & Dementia",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Alcohol and drug withdrawal, violence and abuse, ADHD, autism, conduct disorders, dementia, delirium and RA 11036.",
@@ -497,7 +497,7 @@
     {
       "id": "allTopics",
       "name": "All Topics",
-      "icon": "\ud83d\udccb",
+      "icon": "📋",
       "description": "Master view of all available quizzes across every category",
       "order": 7,
       "quizzes": [
@@ -528,13 +528,13 @@
     {
       "id": "pharma",
       "name": "Pharmacology",
-      "icon": "\ud83d\udc8a",
+      "icon": "💊",
       "description": "Drug classifications, antidotes, and nursing considerations",
       "order": 8,
       "quizzes": [
         {
           "quizId": "pharma-1",
-          "title": "Pharmacology \u2014 Exam 1",
+          "title": "Pharmacology — Exam 1",
           "itemCount": 6,
           "difficulty": "Medium",
           "description": "Drug classifications, antidotes, and nursing considerations.",
@@ -545,7 +545,7 @@
         },
         {
           "quizId": "pharma-musculoskeletal",
-          "title": "Pharmacology \u2014 Musculoskeletal Drugs",
+          "title": "Pharmacology — Musculoskeletal Drugs",
           "itemCount": 20,
           "difficulty": "Medium",
           "description": "Drugs for rheumatoid arthritis, gout, osteoporosis, and muscle spasm.",
@@ -556,7 +556,7 @@
         },
         {
           "quizId": "pharma-part-1",
-          "title": "Pharmacology \u2014 Part 1: Cardiovascular, Anticoagulants, Endocrine & Dosage Calculation",
+          "title": "Pharmacology — Part 1: Cardiovascular, Anticoagulants, Endocrine & Dosage Calculation",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Cardiac and antihypertensive drugs, anticoagulants, insulin and thyroid drugs, electrolytes, and drug and drip-rate calculations.",
@@ -567,7 +567,7 @@
         },
         {
           "quizId": "pharma-part-2",
-          "title": "Pharmacology \u2014 Part 2: Psychiatric & Neuro Drugs, Anti-infectives, Respiratory, GI, Oncology & Maternal-Child",
+          "title": "Pharmacology — Part 2: Psychiatric & Neuro Drugs, Anti-infectives, Respiratory, GI, Oncology & Maternal-Child",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Psychotropics and antiseizure drugs, TB and anti-infectives, asthma and GI drugs, chemotherapy, obstetric drugs and medication safety.",
@@ -578,7 +578,7 @@
         },
         {
           "quizId": "pharma-part-3",
-          "title": "Pharmacology \u2014 Part 3: Pharmacokinetics, Drug Administration & Advanced Dosage Calculation",
+          "title": "Pharmacology — Part 3: Pharmacokinetics, Drug Administration & Advanced Dosage Calculation",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Half-life, protein binding, enzyme induction, pediatric dosing rules, injection and instillation techniques, and IV, insulin and titration calculations.",
@@ -589,7 +589,7 @@
         },
         {
           "quizId": "pharma-part-4",
-          "title": "Pharmacology \u2014 Part 4: Emergency & Critical Care Drugs, IV Fluids, Blood and Endocrine Emergencies",
+          "title": "Pharmacology — Part 4: Emergency & Critical Care Drugs, IV Fluids, Blood and Endocrine Emergencies",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Resuscitation and vasoactive drugs, hyperkalemia, hypertensive emergency, IV fluids, transfusion, TPN, DKA, hypoglycemia and adrenal and thyroid crises.",
@@ -600,7 +600,7 @@
         },
         {
           "quizId": "pharma-part-5",
-          "title": "Pharmacology \u2014 Part 5: Pain, Opioids, Neuro & Psychiatric Drugs and Substance Use",
+          "title": "Pharmacology — Part 5: Pain, Opioids, Neuro & Psychiatric Drugs and Substance Use",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Opioid safety, PCA, NSAIDs, withdrawal and addiction drugs, antidepressants, antipsychotics, antiseizure drugs, myasthenia, migraine and anesthesia.",
@@ -611,7 +611,7 @@
         },
         {
           "quizId": "pharma-part-6",
-          "title": "Pharmacology \u2014 Part 6: Antivirals, Antimalarials, Immunization, DOH Herbal Medicines & GI Drugs",
+          "title": "Pharmacology — Part 6: Antivirals, Antimalarials, Immunization, DOH Herbal Medicines & GI Drugs",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "HIV and antifungal drugs, malaria and leprosy treatment, the EPI schedule and cold chain, the ten DOH herbal medicines, ORS and zinc, and supplementation programs.",
@@ -625,13 +625,13 @@
     {
       "id": "leadership",
       "name": "Leadership & Management",
-      "icon": "\ud83d\udc69\u200d\u2695\ufe0f",
+      "icon": "👩‍⚕️",
       "description": "Nursing leadership, delegation, and management principles",
       "order": 9,
       "quizzes": [
         {
           "quizId": "leadership-1",
-          "title": "Leadership & Management \u2014 Exam 1",
+          "title": "Leadership & Management — Exam 1",
           "itemCount": 6,
           "difficulty": "Medium",
           "description": "Leadership styles, delegation, and management theories.",
@@ -642,7 +642,7 @@
         },
         {
           "quizId": "leadership-part-1",
-          "title": "Leadership & Management \u2014 Part 1: Theories, Styles, Planning, Organizing & Delegation",
+          "title": "Leadership & Management — Part 1: Theories, Styles, Planning, Organizing & Delegation",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Management theories, leadership styles, planning tools, organizational structure, care delivery models, staffing, delegation and triage.",
@@ -653,7 +653,7 @@
         },
         {
           "quizId": "leadership-part-2",
-          "title": "Leadership & Management \u2014 Part 2: Motivation, Conflict, Change, Quality & Nursing Law",
+          "title": "Leadership & Management — Part 2: Motivation, Conflict, Change, Quality & Nursing Law",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Motivation theories, communication, conflict and change management, power, quality assurance, RA 9173, legal doctrines and ethics.",
@@ -664,7 +664,7 @@
         },
         {
           "quizId": "leadership-part-3",
-          "title": "Leadership & Management \u2014 Part 3: Human Resource Management",
+          "title": "Leadership & Management — Part 3: Human Resource Management",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Job analysis, recruitment and selection, orientation, staff development, appraisal errors, retention, due process, grievances and labor laws.",
@@ -675,7 +675,7 @@
         },
         {
           "quizId": "leadership-part-4",
-          "title": "Leadership & Management \u2014 Part 4: Decision-Making, Teams, Meetings & Time Management",
+          "title": "Leadership & Management — Part 4: Decision-Making, Teams, Meetings & Time Management",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Problem-solving and decision tools, groupthink, Tuckman's stages, committees, negotiation, assertiveness, stress and time management.",
@@ -686,7 +686,7 @@
         },
         {
           "quizId": "leadership-part-5",
-          "title": "Leadership & Management \u2014 Part 5: Patient Safety, Quality, Evidence-Based Practice & Informatics",
+          "title": "Leadership & Management — Part 5: Patient Safety, Quality, Evidence-Based Practice & Informatics",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "International Patient Safety Goals, hand hygiene, risk tools, nursing audit, research and EBP basics, documentation and health informatics.",
@@ -697,7 +697,7 @@
         },
         {
           "quizId": "leadership-part-6",
-          "title": "Leadership & Management \u2014 Part 6: Nursing Ethics & Philippine Health Laws",
+          "title": "Leadership & Management — Part 6: Nursing Ethics & Philippine Health Laws",
           "itemCount": 50,
           "difficulty": "Hard",
           "description": "Code of Ethics, ethical principles and theories, end-of-life issues, consent, torts and laws such as RA 10173, 10912, 11223, 7170, 7610 and 9262.",
