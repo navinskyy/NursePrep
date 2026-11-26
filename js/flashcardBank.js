@@ -15,6 +15,8 @@
    can be validated outside the browser.
    ============================================================ */
 
+import { shortRationale } from "./rationale.js";
+
 // Catalog category id -> flashcard subject key (identity unless listed).
 const CATEGORY_SUBJECT_KEYS = { foundation: "fundamentals", maternalChild: "maternal" };
 
@@ -108,7 +110,7 @@ function stemList(stem) {
 
 // Explanations often end with "Why the other options are incorrect" and a
 // per-option list; that part doesn't make sense without the choices.
-function trimExplanation(raw, answerText) {
+export function trimExplanation(raw, answerText) {
   if (typeof raw !== "string") return "";
   const text = raw.replace(/\*\*/g, "").replace(/\r/g, "").trim();
   const lines = text.split("\n");
@@ -164,16 +166,29 @@ export function questionToCard(q, { subject, quizId, index, difficulty = "" }) {
   const front = rewriteStem(stem);
   return {
     card: {
-      id: `q-${hash(`${normalize(q.question)}|${normalize(answer)}`)}`,
+      // Questions carry a stable id (see legacyCardId); older data falls back to the text hash.
+      id: q.id || `q-${hash(`${normalize(q.question)}|${normalize(answer)}`)}`,
       front,
       back: answer,
-      explanation: trimExplanation(q.explanation, answer),
+      explanation: shortRationale(q) || trimExplanation(q.explanation, answer),
       difficulty: ["Easy", "Medium", "Hard"].includes(difficulty) ? difficulty : "",
       subject,
       source: { quizId, index },
       stemKey: normalize(q.question),
     },
   };
+}
+
+/**
+ * The id a question's flashcard has used so far: a hash of its question and answer text.
+ * Questions are stamped with this once, so existing progress and bookmarks keep working
+ * after the wording is edited.
+ */
+export function legacyCardId(q) {
+  const result = questionToCard({ ...q, id: undefined }, { subject: "", quizId: "", index: 0 });
+  if (result.card) return result.card.id;
+  const choice = String(q.choices?.[q.answer] ?? "").trim().replace(CHOICE_PREFIX, "");
+  return `q-${hash(`${normalize(q.question)}|${normalize(choice)}`)}`;
 }
 
 function subjectKeyFor(categoryId) {

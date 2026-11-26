@@ -26,6 +26,7 @@ import {
 
 import { animateIfAllowed, prefersReducedMotion, stagger } from "./motion.js";
 import { QuizTimer } from "./quizTimer.js";
+import { formatRationale } from "./rationale.js";
 
 const SUBJECT_NAMES = {
 
@@ -400,7 +401,7 @@ function autoSubmitAnswer() {
   const correctIndex = questions[currentQuestion].answer;
   markCorrectChoice(correctIndex);
 
-  const explanation = questions[currentQuestion].explanation;
+  const explanation = formatRationale(questions[currentQuestion]);
   if (explanation) {
     explanationTextEl.textContent = explanation;
     explanationEl.classList.add("show");
@@ -602,8 +603,8 @@ function revealAnswerFeedback(index) {
 
   markCorrectChoice(correctIndex);
 
-  if (q.explanation) {
-    explanationTextEl.textContent = q.explanation;
+  if (formatRationale(q)) {
+    explanationTextEl.textContent = formatRationale(q);
     explanationEl.classList.add("show");
     if (!prefersReducedMotion()) {
       animateIfAllowed(explanationEl, {
@@ -860,8 +861,8 @@ function checkAnswer(answerIndex) {
   }
 
   // Explanation, if available.
-  if (q.explanation) {
-    explanationTextEl.textContent = q.explanation;
+  if (formatRationale(q)) {
+    explanationTextEl.textContent = formatRationale(q);
     explanationEl.classList.add("show");
     if (!prefersReducedMotion()) {
       animateIfAllowed(explanationEl, {
@@ -948,7 +949,7 @@ async function showResult() {
                 choices: questions[idx].choices,
                 answer: questions[idx].answer,
                 userAnswer: selected,
-                explanation: questions[idx].explanation || ""
+                explanation: formatRationale(questions[idx])
             });
         }
     });
