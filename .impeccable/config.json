@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "css/review.css"
+        ],
+        "createdAt": "2026-10-18T15:05:01.706Z",
+        "reason": "Claude triage: one-shot progress-bar fill between review questions (width set from JS); same pattern already exempted inline in css/quiz.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "my-decks.html"
+        ],
+        "createdAt": "2026-10-22T14:39:37.635Z",
+        "reason": "panel/np-dialog/bulk-panel pad via --space-5/--space-6 (20-24px); detector doesn't resolve CSS variables. Verified in screenshots."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "flashcards.html"
+        ],
+        "createdAt": "2026-10-22T15:47:45.911Z",
+        "reason": "flash-explanation pads via --space-4 (16px) above its border-top; detector doesn't resolve CSS variables. Verified in screenshots."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-10-25T11:07:03.473Z",
+        "reason": "hero-stats/preview-rationale/feature-card pad via --space-4..6 (16-24px); detector doesn't resolve CSS variables. Verified in screenshots."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-10-25T11:08:18.828Z",
+        "reason": "Headings use clamp(): h1 38-58px, h2 28-40px over 15-17px body (>2x). Detector only reads fixed px sizes."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "break.html"
+        ],
+        "createdAt": "2026-10-25T11:29:26.620Z",
+        "reason": "break-dialog pads via --space-6/--space-7 (24-32px); detector doesn't resolve CSS variables. Verified in screenshots."
+      }
+    ]
+  }
+}

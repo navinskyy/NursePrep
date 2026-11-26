@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local data backups and editor-tool caches
+backups/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
