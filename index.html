@@ -3,20 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NursePrep is a PNLE review companion for nursing students in the Philippines: 3,200+ practice questions with rationales, flashcards, your own decks and progress tracking.">
+<meta name="description" content="NursePrep is a PNLE review companion for nursing students in the Philippines: practice questions with rationales for all five Nursing Practice tests, flashcards and progress tracking.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <title>NursePrep — Study Smarter for the PNLE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/landing.css">
-<script>
-  // Hold the hero preview in its "unanswered" state only when motion is allowed;
-  // js/landing.js plays it. The timeout makes sure it never stays hidden.
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.documentElement.classList.add("motion-ok");
-    setTimeout(function () { document.documentElement.classList.add("preview-done"); }, 2500);
-  }
-</script>
 </head>
 <body>
 
@@ -31,10 +23,10 @@
     <span>NursePrep</span>
   </a>
   <nav class="nav-links" aria-label="Sections">
+    <a href="#try">Try it free</a>
     <a href="#features">Features</a>
-    <a href="#subjects">Subjects</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#coverage">NP coverage</a>
+    <a href="#faq">FAQ</a>
   </nav>
   <div class="nav-actions">
     <a href="login.html" class="nav-link">Log in</a>
@@ -50,50 +42,48 @@
     <p class="hero-sub">A review companion for nursing students in the Philippines. Practice PNLE-style questions, learn from a rationale on every answer, and keep your weak subjects in view, all in one calm, focused place.</p>
     <div class="hero-actions">
       <a href="register.html" class="btn btn-primary btn-lg">Create your account</a>
-      <a href="#features" class="btn btn-secondary btn-lg">See what's inside</a>
+      <a href="#try" class="btn btn-secondary btn-lg">Try 5 questions free</a>
     </div>
+    <p class="hero-countdown" id="pnleCountdown" hidden></p>
 
     <dl class="hero-stats">
       <div>
         <dt>Practice questions</dt>
-        <dd>3,200+</dd>
+        <dd id="statQuestions">3,800+</dd>
       </div>
       <div>
         <dt>Flashcards</dt>
-        <dd>3,100+</dd>
+        <dd id="statFlashcards">3,700+</dd>
       </div>
       <div>
-        <dt>Questions with a rationale</dt>
-        <dd>Every one</dd>
+        <dt>of questions include rationales</dt>
+        <dd id="statRationale">100%</dd>
       </div>
     </dl>
+    <p class="trust-line" id="trustLine" hidden></p>
   </div>
 
-  <!-- A real question from the bank, shown the way it appears after answering -->
-  <figure class="preview" aria-label="Preview of a NursePrep practice question">
+  <!-- Try-it-free quiz. The static question below is the no-JavaScript fallback;
+       js/landing.js replaces it with 5 random questions from /data/landing.json. -->
+  <section class="preview mini-quiz" id="try" aria-labelledby="tryHeading">
     <div class="preview-head">
-      <span class="preview-subject">Foundation of Nursing</span>
-      <span class="preview-count">Practice quiz</span>
+      <h2 class="mini-quiz-title" id="tryHeading">Try it free</h2>
+      <span class="preview-count" id="quizProgress">No account needed</span>
     </div>
-    <p class="preview-question">Jake is complaining of shortness of breath. The nurse assesses his respiratory rate to be 30 breaths per minute and documents that Jake is tachypneic. The nurse understands that tachypnea means:</p>
-    <ul class="preview-choices">
-      <li class="preview-choice is-correct">
-        <span class="choice-key" aria-hidden="true">A</span>
-        <span>Respiratory rate greater than 20 breaths per minute</span>
-        <span class="choice-tag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          Correct
-        </span>
-      </li>
-      <li class="preview-choice"><span class="choice-key" aria-hidden="true">B</span><span>Pulse rate greater than 100 beats per minute</span></li>
-      <li class="preview-choice"><span class="choice-key" aria-hidden="true">C</span><span>Frequent bowel sounds</span></li>
-      <li class="preview-choice"><span class="choice-key" aria-hidden="true">D</span><span>Blood pressure of 140/90 mmHg</span></li>
-    </ul>
-    <div class="preview-rationale">
-      <p class="rationale-label">Rationale</p>
-      <p>Tachypnea is a respiratory rate above 20 breaths per minute in adults; the normal range is 12–20. A rate of 30 can signal respiratory distress, infection, metabolic acidosis or pulmonary embolism.</p>
+    <div class="mini-quiz-body" id="quizBody">
+      <p class="preview-question">Jake is complaining of shortness of breath. The nurse assesses his respiratory rate to be 30 breaths per minute and documents that Jake is tachypneic. The nurse understands that tachypnea means:</p>
+      <ul class="preview-choices">
+        <li class="preview-choice is-correct"><span class="choice-key">A.</span> <span>Respiratory rate greater than 20 breaths per minute</span> <span class="choice-tag">Correct</span></li>
+        <li class="preview-choice"><span class="choice-key">B.</span> <span>Pulse rate greater than 100 beats per minute</span></li>
+        <li class="preview-choice"><span class="choice-key">C.</span> <span>Frequent bowel sounds</span></li>
+        <li class="preview-choice"><span class="choice-key">D.</span> <span>Blood pressure of 140/90 mmHg</span></li>
+      </ul>
+      <div class="preview-rationale">
+        <p class="rationale-label">Rationale</p>
+        <p>Tachypnea is a respiratory rate above 20 breaths per minute in adults; the normal range is 12–20. A rate of 30 can signal respiratory distress, infection, metabolic acidosis or pulmonary embolism.</p>
+      </div>
     </div>
-  </figure>
+  </section>
 </section>
 
 <section class="features" id="features" aria-labelledby="featuresHeading">
@@ -145,24 +135,42 @@
       <h3>Goals and streaks</h3>
       <p>Set a daily question goal, keep your streak going, and see how you rank on the leaderboard. Small wins add up.</p>
     </li>
+    <li class="feature-card feature-wide" id="wouldIPassCard">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+      </span>
+      <h3>"Would I pass?" <span class="soon-tag" data-soon="wouldIPass">Coming soon</span></h3>
+      <p>Know where you stand. See your estimated general average and which NP is at risk, based on the PNLE passing rule (75% average, no test below 60%).</p>
+    </li>
   </ul>
 </section>
 
-<section class="subjects" id="subjects" aria-labelledby="subjectsHeading">
+<section class="coverage" id="coverage" aria-labelledby="coverageHeading">
   <div class="section-head">
-    <h2 id="subjectsHeading">Covers the whole PNLE.</h2>
-    <p>Review one subject at a time, or take full-length practice sets that mix them the way the board exam does.</p>
+    <h2 id="coverageHeading">Covers all 5 Nursing Practice tests.</h2>
+    <p>Fundamentals, pharmacology, and leadership are integrated across all five tests, just like the real exam.</p>
   </div>
-  <ul class="subject-list" role="list">
-    <li>Foundation of Nursing</li>
-    <li>Maternal &amp; Child Nursing</li>
-    <li>Community Health Nursing</li>
-    <li>Medical-Surgical Nursing</li>
-    <li>Psychiatric Nursing</li>
-    <li>Pharmacology</li>
-    <li>Leadership &amp; Management</li>
-    <li class="is-sets">Full PNLE practice sets</li>
+  <ul class="np-grid" id="npGrid" role="list">
+    <li class="np-card"><span class="np-label">NP I</span><h3>Community Health Nursing</h3><p class="np-counts" data-np-counts="np1">Practice questions and flashcards</p><a class="np-link" href="#try" data-np="np1">Try a sample question</a></li>
+    <li class="np-card"><span class="np-label">NP II</span><h3>Care of Mother, Child, Adolescent &amp; Growth and Development</h3><p class="np-counts" data-np-counts="np2">Practice questions and flashcards</p><a class="np-link" href="#try" data-np="np2">Try a sample question</a></li>
+    <li class="np-card"><span class="np-label">NP III</span><h3>Care of Clients with Physiologic &amp; Psychosocial Alterations (Part A)</h3><p class="np-counts" data-np-counts="np3">Practice questions and flashcards</p><a class="np-link" href="#try" data-np="np3">Try a sample question</a></li>
+    <li class="np-card"><span class="np-label">NP IV</span><h3>Care of Clients with Physiologic &amp; Psychosocial Alterations (Part B)</h3><p class="np-counts" data-np-counts="np4">Practice questions and flashcards</p><a class="np-link" href="#try" data-np="np4">Try a sample question</a></li>
+    <li class="np-card"><span class="np-label">NP V</span><h3>Maladaptive Patterns of Behavior + Life-Threatening, High-Acuity &amp; Emergency Conditions</h3><p class="np-counts" data-np-counts="np5">Practice questions and flashcards</p><a class="np-link" href="#try" data-np="np5">Try a sample question</a></li>
+    <li class="np-card is-mock">
+      <span class="np-label">Full mock exam <span class="soon-tag" data-soon="npMockExams">Coming soon</span></span>
+      <h3>Take each NP test under exam conditions</h3>
+      <p class="np-counts">100 items · 2 hours · per NP</p>
+      <a class="np-link" href="register.html">Create your account</a>
+    </li>
   </ul>
+</section>
+
+<!-- Real quotes only, from TESTIMONIALS in js/siteConfig.js. Hidden while the list is empty. -->
+<section class="testimonials" id="testimonials" aria-labelledby="testimonialsHeading" hidden>
+  <div class="section-head">
+    <h2 id="testimonialsHeading">What reviewees say.</h2>
+  </div>
+  <ul class="testimonial-grid" id="testimonialGrid" role="list"></ul>
 </section>
 
 <section class="cta-band" aria-labelledby="ctaHeading">
@@ -191,6 +199,34 @@
   </div>
 </section>
 
+<section class="faq" id="faq" aria-labelledby="faqHeading">
+  <div class="section-head">
+    <h2 id="faqHeading">Questions, answered.</h2>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary>Does it work on my phone?</summary>
+      <p>Yes. NursePrep runs in your phone's web browser, so there's nothing to install. Sign in on any device and your progress follows you.</p>
+    </details>
+    <details>
+      <summary>Can I use it offline?</summary>
+      <p>Not yet. You need an internet connection to sign in, load questions and save your progress.</p>
+    </details>
+    <details>
+      <summary>Is it updated for the latest PNLE?</summary>
+      <p>Yes, questions are organized by the current NP I–V coverage.</p>
+    </details>
+    <details id="faqWho" hidden>
+      <summary>Who made the questions?</summary>
+      <p id="faqWhoAnswer"></p>
+    </details>
+    <details>
+      <summary>Do you guarantee I'll pass?</summary>
+      <p>No. NursePrep helps you practice, but your result depends on your review.</p>
+    </details>
+  </div>
+</section>
+
 <section class="contact" id="contact" aria-labelledby="contactHeading">
   <h2 id="contactHeading">Get in touch.</h2>
   <p class="contact-intro">
@@ -204,10 +240,10 @@
       </a>
     </li>
     <li>
-      <button type="button" class="connect-item" id="connectTrigger" aria-haspopup="dialog" aria-controls="connectDialog">
+      <a href="mailto:navinbyronllanes@gmail.com" class="connect-item">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
-        <span>Email</span>
-      </button>
+        <span>navinbyronllanes@gmail.com</span>
+      </a>
     </li>
     <li>
       <a href="https://www.instagram.com/_nabean" target="_blank" rel="noopener" class="connect-item">
@@ -221,29 +257,18 @@
 </main>
 
 <footer class="site-footer">
-  <p>© <span id="year">2026</span> NursePrep. Made for future RNs.</p>
-  <nav aria-label="Footer">
-    <a href="login.html">Log in</a>
-    <a href="register.html">Create account</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</footer>
-
-<dialog class="connect-dialog" id="connectDialog" aria-labelledby="connectDialogTitle">
-  <h2 class="connect-card-message" id="connectDialogTitle">Say hello. Every suggestion helps.</h2>
-  <button type="button" class="connect-close" id="connectClose" aria-label="Close">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-  </button>
-  <div class="connect-card-field">
-    <label class="sr-only" for="connectEmailInput">Email address</label>
-    <input type="text" id="connectEmailInput" value="navinbyronllanes@gmail.com" readonly>
-    <button type="button" class="copy-btn" id="copyBtn" aria-label="Copy email address">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-    </button>
+  <div class="footer-row">
+    <p>© <span id="year">2026</span> NursePrep. Made for future RNs.</p>
+    <nav aria-label="Footer">
+      <a href="login.html">Log in</a>
+      <a href="register.html">Create account</a>
+      <a href="mailto:navinbyronllanes@gmail.com">Email</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
   </div>
-  <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-  <a class="btn btn-primary open-email-btn" href="mailto:navinbyronllanes@gmail.com">Open email app</a>
-</dialog>
+  <p class="footer-disclaimer">NursePrep is an independent review tool and is not affiliated with the Professional Regulation Commission (PRC).</p>
+</footer>
 
 <script type="module" src="./js/landing.js"></script>
 </body>
