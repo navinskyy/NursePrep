@@ -1,0 +1,98 @@
+@import url('./global.css');
+@import url('./responsive.css');
+
+/* ============================================
+   Privacy policy and terms of use
+   ============================================ */
+.legal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-5) 24px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.legal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--text-hi);
+  text-decoration: none;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-mid);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.legal-back:hover { color: var(--text-hi); }
+
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-8) 24px var(--space-10);
+}
+
+.legal h1 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 5vw, 40px);
+  line-height: 1.1;
+}
+
+.legal-meta {
+  margin: 0 0 var(--space-7);
+  color: var(--text-low);
+  font-size: 15px;
+}
+
+.legal h2 {
+  margin: var(--space-8) 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+}
+
+.legal p,
+.legal li {
+  color: var(--text-mid);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.legal ul { padding-left: 20px; }
+
+.legal li { margin-bottom: var(--space-2); }
+
+.legal strong { color: var(--text-hi); }
+
+.legal a { color: var(--pink-300); }
+
+.legal-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-6) 24px var(--space-8);
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-low);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.legal-footer a { color: var(--text-mid); }
+
+@media (max-width: 600px) {
+  .legal { padding: var(--space-7) 16px var(--space-9); }
+  .legal-header, .legal-footer { padding-left: 16px; padding-right: 16px; }
+}
